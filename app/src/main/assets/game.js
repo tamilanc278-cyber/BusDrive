@@ -107,13 +107,13 @@ function update(dt){
   x += steer * Math.min(speed, 12) * .4 * dt;
   s += speed * dt;
   var off = x - cx(s);
-  if(Math.abs(off) > 4.5){ speed = Math.min(speed, 8); say('⚠️ சாலையில் ஓட்டுங்கள்'); }
+  if(Math.abs(off) > 4.5){ speed = Math.min(speed, 8); say('⚠️ Stay on the road'); }
   x = cx(s) + Math.max(-6, Math.min(6, off));
   cars.forEach(function(c){
     c.s += c.v * dt;
     var d = c.s - s;
     if(d > -12 && d < 3 && Math.abs(cx(c.s) + c.lane - x) < 2.2){
-      hits++; speed = 0; c.s = s + 200; say('💥 மோதல்!');
+      hits++; speed = 0; c.s = s + 200; say('💥 Crash!');
       if(hits >= 4) state = 'over';
     }
     if(c.s < s - 30 || c.s > s + 330) c.s = s + 120 + Math.random() * 180;
