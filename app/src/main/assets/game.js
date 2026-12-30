@@ -118,10 +118,6 @@ function update(dt){
     }
     if(c.s < s - 30 || c.s > s + 330) c.s = s + 120 + Math.random() * 180;
   });
-  if(Math.abs(stopS - s) < 7 && speed < .5 && x - cx(s) < -1.5){
-    var n = 3 + Math.floor(Math.random() * 8);
-    money += n * 20; stopS += 400; say('🧍 ' + n + ' பயணிகள் ஏறினர் +₹' + n * 20);
-  } else if(s > stopS + 12){ stopS += 400; say('Bus stop தவறிவிட்டது'); }
   engine.frequency.value = 45 + speed * 4;
 }
 var last = 0, W = 0, H = 0;
