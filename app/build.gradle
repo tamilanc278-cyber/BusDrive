@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.dhaya.bus'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.dhaya.bus'
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        debug {
+            storeFile file('game.keystore')
+            storePassword 'android'
+            keyAlias 'game'
+            keyPassword 'android'
+        }
+    }
+}
